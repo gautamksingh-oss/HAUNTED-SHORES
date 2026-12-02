@@ -1,0 +1,14 @@
+Environment models and textures
+
+The GLB files in quaternius/buildings/ and quaternius/nature/ are by
+Quaternius, from the Buildings Pack and Ultimate Nature Pack. Both packs
+are released under CC0 1.0.
+
+Source: https://quaternius.com
+License: https://creativecommons.org/publicdomain/zero/1.0/
+
+The gothic statue, street lamp, and Cobblestone 05 texture maps are from
+Poly Haven and are released under CC0.
+
+Source: https://polyhaven.com
+License: https://polyhaven.com/license

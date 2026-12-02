@@ -1,0 +1,19 @@
+Vehicle asset credits
+
+ToyCar.glb
+Attribution: Khronos Group, ToyCar model from the glTF Sample Assets project.
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+License text: https://creativecommons.org/licenses/by/4.0/
+Model page: https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ToyCar
+
+Ferrari.glb
+Source: Three.js example assets
+Repository: https://github.com/mrdoob/three.js
+Redistribution permission for this project was confirmed by the project owner.
+The model-specific original license is not identified in this repository;
+check the owner's permission before reusing this model separately.
+
+Horse.glb
+Source: Three.js example assets
+Repository: https://github.com/mrdoob/three.js
+License: MIT repository license. The model includes an animation named "horse_A_".

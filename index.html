@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAUNTED SHORES — London, 1901</title>
+    <meta name="description" content="An open-world Victorian horror game set in 1901 London. Drive carriages, fight monsters, explore a cursed island and defeat the Ghost Overlord.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@400;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- LOADING SCREEN -->
+    <div id="loadingScreen">
+        <div class="loading-bg"></div>
+        <div class="loading-content">
+            <div class="loading-crest">☽ ✦ ☾</div>
+            <div class="loading-title">HAUNTED SHORES</div>
+            <div class="loading-subtitle">London · 1901 · An Isle of Damnation</div>
+            <div class="loading-bar-wrap">
+                <div class="loading-bar-fill" id="loadingBar"></div>
+                <div class="loading-bar-shine"></div>
+            </div>
+            <div class="loading-status" id="loadingText">Summoning the cursed island…</div>
+            <div class="loading-tips" id="loadingTip">TIP: Press E to interact with buildings and vehicles</div>
+        </div>
+    </div>
+
+    <!-- MAIN MENU -->
+    <div id="mainMenu" class="screen hidden">
+        <div class="menu-fog"></div>
+        <div class="menu-content">
+            <div class="menu-crest">☽ ✦ ☾</div>
+            <h1 class="menu-title">HAUNTED SHORES</h1>
+            <p class="menu-era">London · 1901</p>
+            <p class="menu-tagline"><em>"The dead do not rest in Grimshore…"</em></p>
+            <nav class="menu-nav">
+                <button class="menu-btn" id="newGameBtn">⚔ NEW GAME</button>
+                <button class="menu-btn" id="loadGameBtn">📜 CONTINUE</button>
+                <button class="menu-btn" id="settingsBtn">⚙ SETTINGS</button>
+            </nav>
+            <div class="menu-version">v1.0 · Single Player · 100 Missions</div>
+        </div>
+    </div>
+
+    <!-- SETTINGS MENU -->
+    <div id="settingsMenu" class="screen hidden">
+        <div class="menu-content">
+            <h2 class="menu-title">SETTINGS</h2>
+            <div class="settings-grid">
+                <label>Graphics Quality</label>
+                <select id="graphicsQuality" class="setting-select">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                </select>
+                <label>Shadow Quality</label>
+                <select id="shadowQuality" class="setting-select">
+                    <option value="off">Off</option>
+                    <option value="low">Low</option>
+                    <option value="high" selected>High</option>
+                </select>
+                <label>Fog Density</label>
+                <select id="fogDensity" class="setting-select">
+                    <option value="low">Light</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">Heavy</option>
+                </select>
+                <label>Master Volume</label>
+                <input type="range" id="masterVolume" min="0" max="100" value="70" class="setting-range">
+                <label>Mouse Sensitivity</label>
+                <input type="range" id="mouseSensitivity" min="1" max="10" value="5" class="setting-range">
+                <label>Invert Y-Axis</label>
+                <input type="checkbox" id="invertY" class="setting-check">
+            </div>
+            <button class="menu-btn" id="settingsBackBtn">↩ BACK</button>
+        </div>
+    </div>
+
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+
+        <!-- TOP LEFT: Status Bars -->
+        <div id="statusPanel">
+            <div class="stat-row">
+                <span class="stat-icon">❤</span>
+                <div class="stat-bar"><div class="stat-fill health-fill" id="healthFill" style="width:100%"></div></div>
+                <span class="stat-val" id="healthVal">100</span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-icon">⚡</span>
+                <div class="stat-bar"><div class="stat-fill stamina-fill" id="staminaFill" style="width:100%"></div></div>
+                <span class="stat-val" id="staminaVal">100</span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-icon">🧠</span>
+                <div class="stat-bar"><div class="stat-fill sanity-fill" id="sanityFill" style="width:100%"></div></div>
+                <span class="stat-val" id="sanityVal">100</span>
+            </div>
+            <div class="stat-row">
+                <span class="stat-icon">🍞</span>
+                <div class="stat-bar"><div class="stat-fill hunger-fill" id="hungerFill" style="width:100%"></div></div>
+                <span class="stat-val" id="hungerVal">100</span>
+            </div>
+        </div>
+
+        <!-- TOP CENTER: Clock & Day/Night -->
+        <div id="clockPanel">
+            <div id="clockIcon">☀</div>
+            <div id="clockTime">06:00</div>
+            <div id="clockDay">Day 1</div>
+        </div>
+
+        <!-- TOP RIGHT: Money & Wanted -->
+        <div id="infoPanel">
+            <div id="moneyDisplay"><span class="pound">£</span><span id="moneyAmt">500</span></div>
+            <div id="wantedDisplay">
+                <div class="wanted-label">WANTED</div>
+                <div id="wantedStars">
+                    <span class="star" id="s1">☆</span>
+                    <span class="star" id="s2">☆</span>
+                    <span class="star" id="s3">☆</span>
+                    <span class="star" id="s4">☆</span>
+                    <span class="star" id="s5">☆</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTTOM LEFT: Weapon -->
+        <div id="weaponPanel">
+            <div id="weaponIcon">👊</div>
+            <div id="weaponName">FISTS</div>
+            <div id="ammoDisplay">∞</div>
+        </div>
+
+        <!-- BOTTOM RIGHT: Minimap -->
+        <div id="minimapPanel">
+            <canvas id="minimap" width="180" height="180"></canvas>
+            <div class="minimap-compass">
+                <span class="comp-n">N</span>
+                <span class="comp-s">S</span>
+                <span class="comp-e">E</span>
+                <span class="comp-w">W</span>
+            </div>
+        </div>
+
+        <!-- BOTTOM CENTER: Mission -->
+        <div id="missionHUD" class="hidden">
+            <div class="mission-act" id="missionAct">ACT I</div>
+            <div class="mission-name" id="missionNameHUD">Mission 1</div>
+            <div class="mission-obj" id="missionObjHUD">Objective loading…</div>
+            <div class="mission-prog-bar"><div class="mission-prog-fill" id="missionProgFill" style="width:0%"></div></div>
+        </div>
+
+        <!-- CENTER: Interaction Prompt -->
+        <div id="interactionPrompt" class="hidden">
+            <kbd>E</kbd> <span id="promptText">Interact</span>
+        </div>
+
+        <!-- CENTER: Crosshair -->
+        <div id="crosshair">+</div>
+
+        <!-- Vehicle HUD (bottom) -->
+        <div id="vehicleHUD" class="hidden">
+            <div id="vehicleType">🚂</div>
+            <div id="speedDisplay">0 MPH</div>
+            <div id="vehicleHealthBar"><div class="stat-fill vehicle-fill" id="vehicleHealthFill" style="width:100%"></div></div>
+        </div>
+
+        <!-- Notifications -->
+        <div id="notifications"></div>
+
+        <!-- Horror Vignette (sanity effect) -->
+        <div id="horrorVignette" class="hidden"></div>
+        
+        <!-- Location Banner -->
+        <div id="locationBanner" class="hidden">
+            <div class="loc-name" id="locName"></div>
+            <div class="loc-sub" id="locSub"></div>
+        </div>
+    </div>
+
+    <!-- PAUSE MENU -->
+    <div id="pauseMenu" class="screen hidden">
+        <div class="menu-content compact">
+            <h2 class="menu-title small">PAUSED</h2>
+            <button class="menu-btn" id="resumeBtn">▶ RESUME</button>
+            <button class="menu-btn" id="pauseMapBtn">🗺 WORLD MAP</button>
+            <button class="menu-btn" id="pauseInvBtn">🎒 INVENTORY</button>
+            <button class="menu-btn" id="pauseMissBtn">📋 MISSIONS</button>
+            <button class="menu-btn" id="pauseSaveBtn">💾 SAVE GAME</button>
+            <button class="menu-btn" id="pauseMainBtn">🏠 MAIN MENU</button>
+        </div>
+    </div>
+
+    <!-- WORLD MAP -->
+    <div id="worldMap" class="screen hidden">
+        <div class="map-panel">
+            <h2 class="menu-title small">GRIMSHORE ISLAND</h2>
+            <canvas id="worldMapCanvas" width="750" height="550"></canvas>
+            <div class="map-legend">
+                <span>🔴 Player</span><span>🟡 Mission</span><span>🔵 Shop</span>
+                <span>🟢 Safe</span><span>⚫ Mansion</span><span>🚂 Station</span>
+            </div>
+            <button class="close-btn" id="closeMapBtn">✕</button>
+        </div>
+    </div>
+
+    <!-- INVENTORY SCREEN -->
+    <div id="inventoryScreen" class="screen hidden">
+        <div class="inv-panel">
+            <h2 class="menu-title small">INVENTORY</h2>
+            <div class="inv-grid" id="invGrid"></div>
+            <div class="inv-stats">
+                <div>STR: <span id="invStr">1</span></div>
+                <div>STA: <span id="invSta">1</span></div>
+                <div>AGI: <span id="invAgi">1</span></div>
+                <div>REP: <span id="invRep">0</span></div>
+            </div>
+            <button class="close-btn" id="closeInvBtn">✕</button>
+        </div>
+    </div>
+
+    <!-- SHOP SCREEN -->
+    <div id="shopScreen" class="screen hidden">
+        <div class="shop-panel">
+            <h2 class="menu-title small" id="shopTitle">SHOP</h2>
+            <div class="shop-items" id="shopItems"></div>
+            <div class="shop-footer">
+                Balance: <span class="pound">£</span><span id="shopMoneyAmt">500</span>
+            </div>
+            <button class="close-btn" id="closeShopBtn">✕</button>
+        </div>
+    </div>
+
+    <!-- MISSIONS SCREEN -->
+    <div id="missionsScreen" class="screen hidden">
+        <div class="missions-panel">
+            <h2 class="menu-title small">MISSIONS</h2>
+            <div class="mission-acts" id="missionActList"></div>
+            <div class="mission-detail" id="missionDetail"></div>
+            <button class="close-btn" id="closeMissBtn">✕</button>
+        </div>
+    </div>
+
+    <!-- JAIL SCREEN -->
+    <div id="jailScreen" class="screen hidden">
+        <div class="special-panel">
+            <div class="special-icon">⛓</div>
+            <h2 class="menu-title small">GRIMSHORE GAOL</h2>
+            <p class="special-desc">You've been collared by the Metropolitan Constabulary and thrown into Grimshore Gaol. What shall you do?</p>
+            <div class="special-opts">
+                <button class="menu-btn danger" id="jailEscapeBtn">🏃 ATTEMPT JAILBREAK</button>
+                <button class="menu-btn" id="jailBribeBtn">💰 BRIBE GUARD (£200)</button>
+                <button class="menu-btn muted" id="jailWaitBtn">⌛ SERVE TIME (Skip 2 min)</button>
+            </div>
+            <div class="special-result" id="jailResult"></div>
+        </div>
+    </div>
+
+    <!-- HOSPITAL SCREEN -->
+    <div id="hospitalScreen" class="screen hidden">
+        <div class="special-panel">
+            <div class="special-icon">🏥</div>
+            <h2 class="menu-title small">GRIMSHORE INFIRMARY</h2>
+            <p class="special-desc">The ambulance wagon brought you in. The surgeon has patched your wounds, but the bill awaits.</p>
+            <div class="special-opts">
+                <button class="menu-btn" id="hospPayBtn">💷 PAY BILL (£150)</button>
+                <button class="menu-btn danger" id="hospEscapeBtn">🏃 ESCAPE THE INFIRMARY</button>
+            </div>
+            <div class="special-result" id="hospResult"></div>
+        </div>
+    </div>
+
+    <!-- MISSION COMPLETE -->
+    <div id="missionComplete" class="screen hidden">
+        <div class="complete-panel">
+            <div class="complete-star">★</div>
+            <div class="complete-title">MISSION COMPLETE</div>
+            <div class="complete-name" id="completeName"></div>
+            <div class="complete-reward" id="completeReward"></div>
+            <div class="complete-rating" id="completeRating">★★★</div>
+            <button class="menu-btn" id="completeContinueBtn">CONTINUE</button>
+        </div>
+    </div>
+
+    <!-- GAME OVER -->
+    <div id="gameOver" class="screen hidden">
+        <div class="gameover-panel">
+            <div class="gameover-title">YOU DIED</div>
+            <div class="gameover-sub">The darkness of Grimshore consumed you…</div>
+            <button class="menu-btn" id="respawnBtn">↩ RESPAWN</button>
+            <button class="menu-btn" id="gameOverMenuBtn">🏠 MAIN MENU</button>
+        </div>
+    </div>
+
+    <!-- VICTORY SCREEN -->
+    <div id="victoryScreen" class="screen hidden">
+        <div class="victory-panel">
+            <div class="victory-crest">★ ✦ ★</div>
+            <div class="victory-title">THE DARKNESS IS VANQUISHED</div>
+            <div class="victory-sub">Mission 100 Complete — The Ghost Overlord has been defeated!</div>
+            <div class="victory-text">Grimshore Island is finally free from the curse of the Haunted Mansion. The souls of the innocent can rest in peace at last.</div>
+            <div class="victory-stats" id="victoryStats"></div>
+            <button class="menu-btn" id="victoryMenuBtn">🏠 RETURN TO MENU</button>
+        </div>
+    </div>
+
+    <!-- KEY HINTS -->
+    <div id="keyHints" class="hidden">
+        <div class="key-row"><kbd>WASD</kbd> Move</div>
+        <div class="key-row"><kbd>Shift</kbd> Sprint</div>
+        <div class="key-row"><kbd>Space</kbd> Jump</div>
+        <div class="key-row"><kbd>E</kbd> Interact</div>
+        <div class="key-row"><kbd>F</kbd> Pickup</div>
+        <div class="key-row"><kbd>LMB</kbd> Attack</div>
+        <div class="key-row"><kbd>Tab</kbd> Inventory</div>
+        <div class="key-row"><kbd>M</kbd> Map</div>
+        <div class="key-row"><kbd>Esc</kbd> Pause</div>
+    </div>
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/Pass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cannon.js/0.6.2/cannon.min.js"></script>
+    <!-- Safety shim: expose cannon.js 0.6.2 body type constants for compatibility -->
+    <script>
+        if (typeof CANNON !== 'undefined') {
+            CANNON.Body = CANNON.Body || {};
+            CANNON.Body.DYNAMIC   = CANNON.Body.DYNAMIC   || 1;
+            CANNON.Body.STATIC    = CANNON.Body.STATIC    || 2;
+            CANNON.Body.KINEMATIC = CANNON.Body.KINEMATIC || 4;
+        }
+    </script>
+
+    <!-- Game Modules -->
+    <script src="js/config.js?v=20261202-1932"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/characterRig.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/daynight.js"></script>
+    <script src="js/world.js?v=20261202-1951"></script>
+    <script src="js/player.js?v=20261202-1938"></script>
+    <script src="js/vehicles.js?v=20261202-1943"></script>
+    <script src="js/npc.js?v=20261202-1938"></script>
+    <script src="js/combat.js"></script>
+    <script src="js/inventory.js"></script>
+    <script src="js/ghost.js"></script>
+    <script src="js/missions.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/save.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

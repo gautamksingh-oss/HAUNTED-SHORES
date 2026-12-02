@@ -1,0 +1,8 @@
+Character models
+
+The GLB files in modular_men/ are by Quaternius, from the Ultimate Modular
+Characters / Modular Men pack. They are dedicated CC0 assets.
+
+Pack: https://quaternius.com/packs/ultimatemodularcharacters.html
+CC0: https://creativecommons.org/publicdomain/zero/1.0/
+Model source: https://github.com/trebeljahr/quaternius-showcase/tree/0128ca510d653bb04d6d1e4885bd8890b5050b4f/public/glb/modular_men

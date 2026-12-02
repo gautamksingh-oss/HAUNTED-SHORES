@@ -1,0 +1,22 @@
+{
+  "bundle": "external_models.glb",
+  "format": "glTF Binary 2.0",
+  "generatedFor": "Haunted Shores",
+  "sourceCount": 21,
+  "sourceDirectories": [
+    "assets/models/characters/modular_men",
+    "assets/models/environment/quaternius",
+    "assets/models/gothic_statue",
+    "assets/models/street_lamp_01",
+    "assets/models/vehicles"
+  ],
+  "credits": [
+    "Quaternius building and nature packs: CC0 1.0",
+    "Quaternius modular men: CC0 1.0",
+    "Poly Haven street lamp: CC0",
+    "Poly Haven gothic statue: CC0",
+    "Khronos glTF ToyCar: CC BY 4.0",
+    "Three.js Horse example model: MIT repository license",
+    "Ferrari model: redistribution permission confirmed by the project owner; original model-specific license is not identified"
+  ]
+}
